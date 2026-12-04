@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: tax2027-test
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start

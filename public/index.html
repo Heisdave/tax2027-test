@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax2027: What the new Nigerian tax law means for your pay</title>
+<meta name="description" content="Check your personal income tax under Nigeria's new tax law, compare it with what you would have paid in 2025, and see the rules, sources and dates behind every figure.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">Tax<span>2027</span></div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>What will you actually pay under the new tax law?</h1>
+    <p class="hero-line">The new tax law is already running. It started on <strong>1 January 2026</strong>. 2027 is when it reaches your own filing: the first tax return under the new law, for 2026 income, is due <strong>31 March 2027</strong>.</p>
+    <p class="hero-sub">Enter your pay below. You get your tax under the new law, side by side with what you would have paid in 2025 under the old law, on your own numbers.</p>
+    <p class="privacy-note">Everything is calculated on this phone, in this page. No name, no Tax ID, nothing you type is sent anywhere. If you use the income log in the irregular income section, your entries are saved in this browser on this phone only, so they are here when you come back. You can edit or delete them at any time, and nothing about them leaves this device.</p>
+  </section>
+
+  <nav class="mode-nav" aria-label="Choose how you earn">
+    <p class="mode-nav-label">How do you earn? Pick the one that fits, or the closest one.</p>
+    <div class="mode-tabs" role="tablist">
+      <button type="button" class="mode-tab active" data-mode="A" role="tab">Salary</button>
+      <button type="button" class="mode-tab" data-mode="B" role="tab">Daily or casual work</button>
+      <button type="button" class="mode-tab" data-mode="C" role="tab">Irregular or online income</button>
+      <button type="button" class="mode-tab" data-mode="D" role="tab">Cash trader</button>
+    </div>
+  </nav>
+
+  <section class="card" id="calculator" aria-label="Salary tax calculator">
+    <h2>Salary check</h2>
+    <form id="calcForm" autocomplete="off">
+      <div class="field">
+        <label for="grossInput">Your gross pay (before tax)</label>
+        <div class="input-row">
+          <span class="naira">&#8358;</span>
+          <input id="grossInput" name="gross" type="number" inputmode="decimal" min="0" step="any" value="3000000" required>
+          <div class="toggle-group" role="group" aria-label="Pay period">
+            <button type="button" id="perYearBtn" class="toggle active">per year</button>
+            <button type="button" id="perMonthBtn" class="toggle">per month</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rentInput">Rent you pay per year</label>
+        <div class="input-row">
+          <span class="naira">&#8358;</span>
+          <input id="rentInput" name="rent" type="number" inputmode="decimal" min="0" step="any" value="600000">
+        </div>
+        <p class="hint">The new law gives rent relief of 20% of rent paid, up to &#8358;500,000. Keep your rent receipt or agreement: you must be able to show it.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="pensionInput">Your pension contribution per year</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="pensionInput" name="pension" type="number" inputmode="decimal" min="0" step="any" value="180000">
+          </div>
+          <p class="hint">Your own share only. Usually 8% of your basic, housing and transport pay. Check your payslip.</p>
+        </div>
+        <div class="field">
+          <label for="nhfInput">Your NHF contribution per year</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="nhfInput" name="nhf" type="number" inputmode="decimal" min="0" step="any" value="30000">
+          </div>
+          <p class="hint">National Housing Fund. Usually 2.5% of basic pay, if your employer deducts it.</p>
+        </div>
+      </div>
+
+      <details class="more-fields">
+        <summary>Other deductions (if you have them)</summary>
+        <div class="grid-2">
+          <div class="field">
+            <label for="nhisInput">NHIS contribution per year</label>
+            <div class="input-row">
+              <span class="naira">&#8358;</span>
+              <input id="nhisInput" name="nhis" type="number" inputmode="decimal" min="0" step="any" value="0">
+            </div>
+          </div>
+          <div class="field">
+            <label for="lifeInput">Life insurance or annuity premiums per year</label>
+            <div class="input-row">
+              <span class="naira">&#8358;</span>
+              <input id="lifeInput" name="lifeInsurance" type="number" inputmode="decimal" min="0" step="any" value="0">
+            </div>
+          </div>
+          <div class="field">
+            <label for="mortgageInput">Interest per year on a loan for the home you live in</label>
+            <div class="input-row">
+              <span class="naira">&#8358;</span>
+              <input id="mortgageInput" name="mortgageInterest" type="number" inputmode="decimal" min="0" step="any" value="0">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <button class="calc-btn" type="submit">Calculate my tax</button>
+    </form>
+  </section>
+
+  <section id="results" class="results" hidden>
+    <div class="estimate-badge">Estimate only. Not tax advice and not a tax filing. See the note at the bottom of this page.</div>
+    <div id="summaryStrip" class="summary-strip"></div>
+
+    <div class="law-cards">
+      <article class="card law-card new-law">
+        <h3>New law <span class="law-tag">Nigeria Tax Act 2025, from 1 Jan 2026</span></h3>
+        <div id="newLawBody"></div>
+        <h4>How your income is sliced</h4>
+        <div id="sliceBar" class="slice-bar" aria-hidden="true"></div>
+        <div id="sliceTable"></div>
+        <p class="source-line" id="newLawSource"></p>
+      </article>
+
+      <article class="card law-card old-law">
+        <h3>Old law <span class="law-tag">What you would have paid in 2025</span></h3>
+        <div id="oldLawBody"></div>
+        <p class="source-line" id="oldLawSource"></p>
+      </article>
+    </div>
+
+    <div class="card deadline-card">
+      <h3>Your 2027 date</h3>
+      <p>Your first annual return under the new law, covering 2026 income, is due <strong>31 March 2027</strong>. You file it with the tax authority of your <strong>state of residence</strong> (or the FCT IRS in Abuja), not with the Nigeria Revenue Service. Keep your payslips, pension statements and rent evidence from January.</p>
+    </div>
+  </section>
+
+  <section class="card mode-panel" id="panelB" hidden aria-label="Daily and casual work estimate">
+    <h2>Daily and casual work</h2>
+    <p class="mode-intro">No salary and no payslip? Tell us what a working day pays and how often you work. We turn it into a year, honestly, as a range, because a range is the true shape of daily work.</p>
+    <form id="dailyForm" autocomplete="off">
+      <div class="grid-2">
+        <div class="field">
+          <label for="goodDayInput">Pay on a good day</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="goodDayInput" type="number" inputmode="decimal" min="0" step="any" value="15000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="slowDayInput">Pay on a slow day (optional)</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="slowDayInput" type="number" inputmode="decimal" min="0" step="any" value="8000">
+          </div>
+          <p class="hint">Give a slow day figure and we show a range. Clear the box if most days pay about the same.</p>
+        </div>
+        <div class="field">
+          <label for="daysWeekInput">Days you work in a week</label>
+          <div class="input-row">
+            <input id="daysWeekInput" type="number" inputmode="numeric" min="0" max="7" step="1" value="6">
+          </div>
+        </div>
+        <div class="field">
+          <label for="weeksOffInput">Weeks in a year you do not work (optional)</label>
+          <div class="input-row">
+            <input id="weeksOffInput" type="number" inputmode="numeric" min="0" max="52" step="1" value="2">
+          </div>
+          <p class="hint">Travel, illness, dry season, December break. Leave it empty and we use the full 52 weeks.</p>
+        </div>
+      </div>
+      <button class="calc-btn" type="submit">Estimate my tax</button>
+    </form>
+
+    <div id="dailyResults" class="mode-results" hidden>
+      <div class="estimate-badge">Estimate only. It is built from your own daily figures, so it is only as good as they are.</div>
+      <div id="dailySummary" class="summary-strip"></div>
+      <div id="dailyBody"></div>
+    </div>
+
+    <article class="explainer inner-explainer">
+      <h3>Why an estimate is the honest number here</h3>
+      <p>If nobody wrote your pay down, nobody can give you an exact tax figure, and any tool that prints one is guessing while pretending not to. What we can do honestly is turn your typical days into a year, show you the working, and carry the range through the tax bands, so you see the worst and best the year could look like.</p>
+      <p>The habit that fixes next year is small: note each day's pay on your phone as it lands, or use the income log in the irregular or online income tab above. A year of small notes turns next year's estimate into a real number, and real numbers are what a tax return is built from.</p>
+      <p class="source-line">Source: Nigeria Tax Act 2025, Fourth Schedule and s.30. Rules last checked <span data-last-checked></span>.</p>
+    </article>
+  </section>
+
+  <section class="card mode-panel" id="panelC" hidden aria-label="Irregular and online income">
+    <h2>Irregular or online income</h2>
+    <p class="mode-intro">Freelance work, remote jobs, platform payouts, Web3 work, bounties and giveaways. Money that lands at odd times, in naira or in dollars. Build your year from the money itself, then we work out the tax on the total.</p>
+
+    <h3 class="sub-head">Way one: keep a log as money lands</h3>
+    <div class="field">
+      <label for="defaultRateInput">Your usual dollar rate (naira per $1)</label>
+      <div class="input-row">
+        <span class="naira">&#8358;</span>
+        <input id="defaultRateInput" type="number" inputmode="decimal" min="0" step="any" value="1500">
+      </div>
+      <p class="hint">This 1,500 is only a starting example, not a live rate and not fetched from anywhere. Change it to the rate you actually got. Each entry keeps the rate you used for it, so old entries never change when you edit this.</p>
+    </div>
+
+    <form id="logForm" autocomplete="off">
+      <div class="grid-2">
+        <div class="field">
+          <label for="entryDate">Date the money landed</label>
+          <div class="input-row">
+            <input id="entryDate" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="entryDesc">What it was</label>
+          <div class="input-row">
+            <input id="entryDesc" type="text" placeholder="Upwork payment, giveaway, bounty" maxlength="80">
+          </div>
+        </div>
+        <div class="field">
+          <label for="entryCurrency">Currency</label>
+          <div class="input-row">
+            <select id="entryCurrency">
+              <option value="NGN">Naira (NGN)</option>
+              <option value="USD">Dollars (USD)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="entryAmount">Amount</label>
+          <div class="input-row">
+            <input id="entryAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+          </div>
+        </div>
+        <div class="field" id="entryRateField" hidden>
+          <label for="entryRate">Rate used for this entry (naira per $1)</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="entryRate" type="number" inputmode="decimal" min="0" step="any">
+          </div>
+        </div>
+      </div>
+      <button class="calc-btn small-btn" id="logSubmitBtn" type="submit">Add to my log</button>
+      <button class="ghost-btn" id="logCancelEdit" type="button" hidden>Cancel editing</button>
+    </form>
+
+    <div id="logListWrap">
+      <ul id="logList" class="log-list"></ul>
+      <p id="logEmpty" class="hint">No entries yet. Add the first one above.</p>
+      <div class="kv log-total"><span>Total in your log</span><span id="logTotal">&#8358;0</span></div>
+      <button class="ghost-btn danger" id="logClear" type="button" hidden>Delete every entry</button>
+    </div>
+
+    <h3 class="sub-head">Way two: import a statement file (CSV)</h3>
+    <p class="hint">Export a CSV from your bank app or exchange, then pick the file here. <strong>The file is read on this phone only. Nothing is uploaded, nothing is sent anywhere.</strong> Amounts in the file are read as naira. We count money in (credits) only, and you can untick any row before the total is used.</p>
+    <div class="field">
+      <label for="csvFile">Choose a CSV file</label>
+      <input id="csvFile" type="file" accept=".csv,text/csv,text/plain">
+    </div>
+    <div id="csvMapping" hidden>
+      <p class="hint">We could not match every column. Tell us which columns hold the date and the money in.</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="mapDate">Date column</label>
+          <div class="input-row"><select id="mapDate"></select></div>
+        </div>
+        <div class="field">
+          <label for="mapAmount">Credit or amount column</label>
+          <div class="input-row"><select id="mapAmount"></select></div>
+        </div>
+      </div>
+      <button class="calc-btn small-btn" id="mapApply" type="button">Read the file with these columns</button>
+    </div>
+    <div id="csvResult" hidden>
+      <div id="csvTxns" class="txn-wrap"></div>
+      <div class="kv log-total"><span>Total from this file (ticked rows)</span><span id="csvTotal">&#8358;0</span></div>
+    </div>
+
+    <h3 class="sub-head">Work out the tax on the total</h3>
+    <div class="kv"><span>From your log</span><span id="calcLogTotal">&#8358;0</span></div>
+    <div class="kv"><span>From an imported file</span><span id="calcImportTotal">&#8358;0</span></div>
+    <div class="kv log-total"><span>Total income for the year</span><span id="calcGrandTotal">&#8358;0</span></div>
+    <form id="selfForm" autocomplete="off">
+      <div class="grid-2">
+        <div class="field">
+          <label for="expensesInput">Business expenses for the year (optional)</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="expensesInput" type="number" inputmode="decimal" min="0" step="any" value="0">
+          </div>
+          <p class="hint">Data, tools, subscriptions, work costs. Tax falls on what is left after real work expenses.</p>
+        </div>
+        <div class="field">
+          <label for="selfRentInput">Rent you paid for the year (optional)</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="selfRentInput" type="number" inputmode="decimal" min="0" step="any" value="0">
+          </div>
+          <p class="hint">Rent relief is 20% of rent paid, up to &#8358;500,000, if you can show the rent.</p>
+        </div>
+        <div class="field">
+          <label for="whtInput">Tax already withheld from you (optional)</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="whtInput" type="number" inputmode="decimal" min="0" step="any" value="0">
+          </div>
+          <p class="hint">Withholding tax a client or platform already took. It comes off your final bill.</p>
+        </div>
+      </div>
+      <details class="more-fields">
+        <summary>Other deductions (if you have them)</summary>
+        <div class="grid-2">
+          <div class="field">
+            <label for="selfPensionInput">Your pension contribution for the year</label>
+            <div class="input-row">
+              <span class="naira">&#8358;</span>
+              <input id="selfPensionInput" type="number" inputmode="decimal" min="0" step="any" value="0">
+            </div>
+          </div>
+          <div class="field">
+            <label for="selfNhisInput">Your NHIS contribution for the year</label>
+            <div class="input-row">
+              <span class="naira">&#8358;</span>
+              <input id="selfNhisInput" type="number" inputmode="decimal" min="0" step="any" value="0">
+            </div>
+          </div>
+        </div>
+      </details>
+      <button class="calc-btn" type="submit">Calculate my tax</button>
+    </form>
+
+    <div id="selfResults" class="mode-results" hidden>
+      <div class="estimate-badge">Estimate only. Not tax advice and not a tax filing. See the note at the bottom of this page.</div>
+      <div id="selfSummary" class="summary-strip"></div>
+      <div id="selfBody"></div>
+      <div class="card deadline-card inner-card">
+        <h3>Your 2027 date, and whose office</h3>
+        <p>You file this yourself, with the tax authority of your <strong>state of residence</strong> (or the FCT IRS in Abuja), by <strong>31 March 2027</strong> for 2026 income. Not with the Nigeria Revenue Service: the federal portal is for companies, federal staff and non residents. Keep your invoices, statements and the rate you used for each dollar payment.</p>
+      </div>
+    </div>
+
+    <article class="explainer inner-explainer">
+      <h3>Giveaways, bounties and airdrops count as income</h3>
+      <p>If money or tokens land with you because of work, a contest, a bounty or a giveaway, that is income at its naira value on the day it lands. It does not matter that no employer paid it and nobody deducted tax from it. The law taxes residents on worldwide income, from every source, and prizes for effort are a source. Gifts and remittances from family are different: those are not income and are not taxed.</p>
+      <p class="source-line">Source: Nigeria Tax Act 2025 (residents taxed on worldwide income); PwC Nigeria summaries. Rules last checked <span data-last-checked></span>.</p>
+    </article>
+    <article class="explainer inner-explainer">
+      <h3>Selling crypto for a gain is taxed too, at your normal bands</h3>
+      <p>Digital assets are chargeable assets under the new law. For an individual, a gain on selling or swapping them is added to your income and taxed at the same bands as everything else, from 0% on the first &#8358;800,000 up to 25% only above &#8358;50 million. There is no separate flat crypto rate for individuals. And if you were paid in tokens, that payment was income when it landed, at that day's naira value; only the rise after that is a gain.</p>
+      <p class="source-line">Source: Nigeria Tax Act 2025, s.28, per PwC Nigeria summaries. Rules last checked <span data-last-checked></span>.</p>
+    </article>
+  </section>
+
+  <section class="card mode-panel" id="panelD" hidden aria-label="Cash trader estimate">
+    <h2>Cash trader</h2>
+    <p class="mode-intro">You sell for cash and nobody gives you a payslip. Tax is charged on your profit, never on your total sales, so we estimate the profit first.</p>
+    <form id="traderForm" autocomplete="off">
+      <div class="grid-2">
+        <div class="field">
+          <label for="salesInput">What you sell on a typical market day</label>
+          <div class="input-row">
+            <span class="naira">&#8358;</span>
+            <input id="salesInput" type="number" inputmode="decimal" min="0" step="any" value="40000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="traderDaysInput">Market days you trade in a week</label>
+          <div class="input-row">
+            <input id="traderDaysInput" type="number" inputmode="numeric" min="0" max="7" step="1" value="6">
+          </div>
+        </div>
+        <div class="field">
+          <label for="marginInput">Your margin, in percent</label>
+          <div class="input-row">
+            <input id="marginInput" type="number" inputmode="decimal" min="0" max="100" step="any" value="25">
+            <span class="naira">%</span>
+          </div>
+          <p class="hint">Margin is the part of the selling price that is yours after the goods are paid for. If you sell &#8358;10,000 of goods that cost you &#8358;7,000, your margin is 30%, because &#8358;3,000 of every &#8358;10,000 is profit.</p>
+        </div>
+        <div class="field">
+          <label for="traderWeeksInput">Weeks you trade in a year</label>
+          <div class="input-row">
+            <input id="traderWeeksInput" type="number" inputmode="numeric" min="0" max="52" step="1" value="48">
+          </div>
+          <p class="hint">Leave out weeks you travel, restock slowly or close the shop.</p>
+        </div>
+      </div>
+      <button class="calc-btn" type="submit">Estimate my tax</button>
+    </form>
+
+    <div id="traderResults" class="mode-results" hidden>
+      <div class="honesty-panel">
+        <strong>Read this before you use the number.</strong> Many states charge traders under their own <strong>presumptive tax tables</strong> instead of the standard tax bands. Those tables differ from state to state, and your state tax office or market association works from them. The figure below is the standard band estimate on your estimated profit. Your state's presumptive table may be the one that actually applies to you, and it can come out higher or lower than this estimate. We do not print any state's table here, because we have not verified one, and a made up table would be worse than none.
+      </div>
+      <div class="estimate-badge">Estimate only, on estimated profit. Not tax advice and not a tax filing.</div>
+      <div id="traderSummary" class="summary-strip"></div>
+      <div id="traderBody"></div>
+    </div>
+
+    <article class="explainer inner-explainer">
+      <h3>Profit is taxed. Sales are not.</h3>
+      <p>A trader who sells &#8358;10 million of goods in a year has not earned &#8358;10 million. Most of that money went back to the suppliers who sold the goods to her. Tax law knows this: it charges tax on the profit, the part left after the cost of the goods. That is why the margin question above matters more than the sales question, and why two traders with the same sales can owe very different tax.</p>
+      <p class="source-line">Source: Nigeria Tax Act 2025 (tax charged on profits and income, Fourth Schedule bands). Rules last checked <span data-last-checked></span>.</p>
+    </article>
+  </section>
+
+  <section class="explainers" aria-label="Explainers">
+    <h2>The rules behind the numbers</h2>
+
+    <article class="card explainer">
+      <h3>Why the first &#8358;800,000 is free, and why nobody pays a flat 25%</h3>
+      <p>Under the new law, the first &#8358;800,000 of your chargeable income is taxed at 0%. Tax then rises in slices: 15%, 18%, 21%, 23%, and only the slice above &#8358;50 million a year is taxed at 25%. A viral claim says every Nigerian will pay 25% of their income. That is false. 25% is the top slice, not a flat rate, and it touches only income above &#8358;50 million.</p>
+      <p class="source-line">Source: Nigeria Tax Act 2025, Fourth Schedule. Rules last checked <span data-last-checked></span>.</p>
+    </article>
+
+    <article class="card explainer">
+      <h3>The old relief (CRA) is gone. Rent relief replaced it</h3>
+      <p>Before 2026, everyone got a Consolidated Relief Allowance of &#8358;200,000 plus 20% of gross pay. The new law removed it completely. In its place, tenants get rent relief: 20% of the rent you actually paid, up to &#8358;500,000 a year, and you must be able to show the rent. Homeowners get nothing under this heading. Any calculator that still gives you CRA for 2026 income is using the old law.</p>
+      <p class="source-line">Source: Nigeria Tax Act 2025, s.30. Rules last checked <span data-last-checked></span>.</p>
+    </article>
+
+    <article class="card explainer">
+      <h3>Myth versus law</h3>
+      <ul class="myth-list">
+        <li><strong>Myth:</strong> the new law starts in 2027. <strong>Law:</strong> it started on 1 January 2026. 2027 is when the first returns under it are filed.</li>
+        <li><strong>Myth:</strong> the government will tax money sent to you from abroad by family. <strong>Law:</strong> remittances and gifts are not income and are not taxed. What is taxed is income you earn, including income earned abroad if you are resident in Nigeria.</li>
+        <li><strong>Myth:</strong> your bank balance will be taxed. <strong>Law:</strong> tax is charged on income and gains, not on the balance sitting in your account.</li>
+        <li><strong>Myth:</strong> VAT went up. <strong>Law:</strong> VAT stayed at 7.5%. Basic food, medicine and educational books moved to zero rated, which means sellers charge 0% and can still claim back their own input VAT.</li>
+      </ul>
+      <p class="source-line">Sources: Nigeria Tax Act 2025; Pulse Nigeria fact check, October 2026. Rules last checked <span data-last-checked></span>.</p>
+    </article>
+
+    <article class="card explainer">
+      <h3>Which tax office is yours?</h3>
+      <p>Personal income tax belongs to the states. If you are employed, your employer deducts PAYE and sends it to your state tax authority. Your annual return also goes to your state of residence. The Nigeria Revenue Service (the new name for FIRS) handles companies, federal staff, the military and non residents. Most individuals do not file on the federal portal, even though it is the loudest one.</p>
+      <p class="source-line">Source: Nigeria Tax Administration Act 2025; Joint Revenue Board Personal Income Tax Guidelines 2026. Rules last checked <span data-last-checked></span>.</p>
+    </article>
+
+    <article class="card explainer">
+      <h3>The 2027 calendar</h3>
+      <ul>
+        <li><strong>31 March 2027:</strong> first individual returns under the new law, for 2026 income, filed with your state tax authority.</li>
+        <li><strong>30 June 2027:</strong> first company returns on a December year end under the new law.</li>
+        <li><strong>Early 2027:</strong> e-invoicing enforcement begins for medium sized businesses. Smaller businesses (turnover below &#8358;1 billion) are scheduled to go live on e-invoicing on 1 July 2027. The revenue service says these timelines are indicative and may move.</li>
+        <li><strong>All year:</strong> keep records. The law expects everyone to keep books and records for at least six years.</li>
+      </ul>
+      <p class="source-line">Sources: Nigeria Tax Administration Act 2025; NRS public notice on e-invoicing, 17 February 2026. Rules last checked <span data-last-checked></span>.</p>
+    </article>
+  </section>
+
+  <section class="card rules-card" aria-label="Rules and sources">
+    <h2>Every rule this calculator uses</h2>
+    <p>All figures come from one dated rules file. If a rule changes, it is updated in one place and the date below changes with it. Two provisions in the Act are <strong>not in force</strong> and are never used as live figures on this site: the 25% company tax rate (it needs a Presidential order that has not been issued) and the 5% fossil fuel surcharge (it needs a commencement order that has not been issued).</p>
+    <div id="rulesList"></div>
+    <h3>Which text did we use?</h3>
+    <p>This site computes from the gazetted Nigeria Tax Act 2025 and the published summaries of it by KPMG and PwC. In December 2025 a member of the House of Representatives alleged that the gazetted text differs from what the National Assembly passed. The Presidency denied any alteration and the laws commenced on 1 January 2026. If any provision is corrected by amendment or by a revenue service circular, the rules file above is where the correction will land, with a new checked date.</p>
+  </section>
+
+  <section class="card disclaimer">
+    <h2>Please read this</h2>
+    <p>This site gives estimates to help you plan. It is not tax advice and it is not a tax filing. Your employer, your state tax authority or the Nigeria Revenue Service decides your final tax from your full facts. Rules here are checked against the Nigeria Tax Act 2025 and guidance from the Nigeria Revenue Service, and each page shows the date we last checked. If your income is large, mixed or disputed, talk to a chartered tax practitioner before you act on any number here.</p>
+  </section>
+
+  <footer class="site-footer">
+    <p>Tax2027. Built to show its workings. Rules last checked <span data-last-checked></span>.</p>
+  </footer>
+</main>
+
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script src="income.js"></script>
+<script src="app.js"></script>
+<script src="modes.js"></script>
+</body>
+</html>
